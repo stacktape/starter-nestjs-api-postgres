@@ -28,7 +28,7 @@ export class AppController {
 
   @Post('posts')
   async createPost(
-    @Body() postData: { title: string; content: string; authorEmail: string }
+    @Body() postData: { title: string; content: string; authorEmail: string },
   ): Promise<{ message: string; data?: PostModel; error?: string }> {
     try {
       const data = await this.prismaService.post.create({ data: postData });
@@ -41,16 +41,16 @@ export class AppController {
   @Put('posts/:id')
   async updatePost(
     @Param('id') id: string,
-    @Body() postData: { title?: string; content?: string; authorEmail?: string }
+    @Body() postData: { title?: string; content?: string; authorEmail?: string },
   ): Promise<{ message: string; data?: PostModel; error?: string }> {
     try {
       const { createdAt, updatedAt, ...existingPostData } = await this.prismaService.post.findUnique({
-        where: { id: Number(id) }
+        where: { id: Number(id) },
       });
 
       const data = await this.prismaService.post.update({
         data: { ...existingPostData, ...postData },
-        where: { id: Number(id) }
+        where: { id: Number(id) },
       });
       return { message: 'success', data };
     } catch (err) {

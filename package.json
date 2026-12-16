@@ -2,6 +2,10 @@
   "name": "nestjs-api-postgres",
   "version": "1.0.0",
   "private": true,
+  "overrides": {
+    "deepmerge-ts": "^8.0.0",
+    "effect": "^3.22.1"
+  },
   "bugs": {
     "url": "https://github.com/stacktape/stacktape/issues"
   },
@@ -20,10 +24,10 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@nestjs/cli": "^11.0.0",
+    "@nestjs/cli": "^12.0.15",
     "@nestjs/schematics": "^11.0.0",
     "@types/express": "^5.0.6",
     "prisma": "^6.0.0",
-    "stacktape": "^3.4.0"
+    "stacktape": "^4.0.0-0"
   }
 }

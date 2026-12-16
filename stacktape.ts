@@ -1,55 +1,53 @@
 import {
   $Secret,
+  JsBundleImagePackaging,
   LocalScript,
   RdsEnginePostgres,
   RelationalDatabase,
-  StacktapeImageBuildpackPackaging,
   WebService,
-  defineConfig
+  defineConfig,
 } from 'stacktape';
 
 export default defineConfig(() => {
   const mainDatabase = new RelationalDatabase({
     credentials: {
-      masterUserPassword: $Secret('mainDatabase.password')
+      masterUserPassword: $Secret('mainDatabase.password'),
     },
     engine: new RdsEnginePostgres({
-      version: '18.1',
+      version: '18',
       primaryInstance: {
-        instanceSize: 'db.t3.micro'
-      }
-    })
+        instanceSize: 'db.t3.micro',
+      },
+    }),
   });
   const webService = new WebService({
-    packaging: new StacktapeImageBuildpackPackaging({
+    packaging: new JsBundleImagePackaging({
       entryfilePath: 'src/main.ts',
       excludeDependencies: [
         '@nestjs/websockets',
         'cache-manager',
         'class-validator',
         'class-transformer',
-        '@nestjs/microservices'
+        '@nestjs/microservices',
       ],
-      languageSpecificConfig: {
-        emitTsDecoratorMetadata: true
-      }
+      emitTsDecoratorMetadata: true,
     }),
     resources: {
       cpu: 0.25,
-      memory: 512
+      memory: 512,
     },
     connectTo: [mainDatabase],
     cors: {
-      enabled: true
-    }
+      enabled: true,
+    },
   });
 
   const generatePrismaClient = new LocalScript({
-    executeCommand: 'npx prisma generate'
+    executeCommand: 'npx prisma generate',
   });
   const migrateDb = new LocalScript({
     executeCommand: 'npx prisma db push --skip-generate',
-    connectTo: [mainDatabase]
+    connectTo: [mainDatabase],
   });
 
   return {
@@ -58,14 +56,14 @@ export default defineConfig(() => {
     hooks: {
       beforeDeploy: [
         {
-          scriptName: 'generatePrismaClient'
-        }
+          scriptName: 'generatePrismaClient',
+        },
       ],
       afterDeploy: [
         {
-          scriptName: 'migrateDb'
-        }
-      ]
-    }
+          scriptName: 'migrateDb',
+        },
+      ],
+    },
   };
 });
